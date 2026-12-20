@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Hotel booking confirmation page</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sidebar starts -->
+  <aside class="aside">
+    <input type="checkbox" id="menu-toggle">
+
+    <div class="aside-header">
+      <img src="assets/images/logo.svg" alt="Maison Soleil" class="aside-img">
+      <label for="menu-toggle" class="hamburger">
+        <img src="assets/images/icon-menu.svg" alt="Open Menu" class="open">
+        <img src="assets/images/icon-close.svg" alt="Close Menu" class="close">
+      </label>
+    </div>
+
+    <!-- Dropdown Menu -->
+    <div class="menu">
+      <nav aria-label="Main navigation">
+        <a href="#" class="option" aria-current="page">
+          <img src="assets/images/icon-bed.svg" alt="">
+          <span>Your stay</span>
+          <span class="notification">1</span>
+        </a>
+        <a href="#" class="option">
+          <img src="assets/images/icon-house.svg" alt="">
+          <span>The house</span>
+        </a>
+        <a href="#" class="option">
+          <img src="assets/images/icon-pin.svg" alt="">
+          <span>Around town</span>
+        </a>
+        <a href="#" class="option">
+          <img src="assets/images/icon-breakfast-outline.svg" alt="">
+          <span>Breakfast</span>
+        </a>
+        <a href="#" class="option">
+          <img src="assets/images/icon-mail.svg" alt="">
+          <span>Messages</span>
+        </a>
+      </nav>
+
+      <!-- Sunny Weather Card -->
+        <div class="weather">
+          <p class="heading">Today in Cassis</p>
+          <p class="degrees">27°</p>
+          <p class="weather-desc">Sunny · light breeze</p>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <footer class="aside-footer">
+          <p>Est. 1987</p>
+          <p>Maison Soleil · 12 Rue des Oliviers · Cassis</p>
+          <p>© 2026 Maison Soleil</p>
+        </footer>
+    </div>
+  </aside>
+  <!-- Sidebar ends -->
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="https://chikamsodev.github.io/Personal-Portfolio/">Nwoha Chikamso Fredrick</a>.
+  </footer>
+</body>
+</html>
