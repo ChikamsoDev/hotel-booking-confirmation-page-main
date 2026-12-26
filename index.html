@@ -6,18 +6,16 @@
 
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
 
-  <title>Frontend Mentor | Hotel booking confirmation page</title>
-
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <title>Booking confirmed · Maison Soleil</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <!-- Sidebar starts -->
-  <aside class="aside">
+  <header class="sidebar">
     <input type="checkbox" id="menu-toggle">
 
-    <div class="aside-header">
-      <img src="assets/images/logo.svg" alt="Maison Soleil" class="aside-img">
+    <div class="sidebar-header">
+      <img src="assets/images/logo.svg" alt="Maison Soleil" class="sidebar-img">
       <label for="menu-toggle" class="hamburger">
         <img src="assets/images/icon-menu.svg" alt="Open Menu" class="open">
         <img src="assets/images/icon-close.svg" alt="Close Menu" class="close">
@@ -58,14 +56,147 @@
         </div>
 
         <!-- Sidebar Footer -->
-        <footer class="aside-footer">
+        <div class="sidebar-footer">
           <p>Est. 1987</p>
           <p>Maison Soleil · 12 Rue des Oliviers · Cassis</p>
           <p>© 2026 Maison Soleil</p>
-        </footer>
+        </div>
     </div>
-  </aside>
+  </header>
   <!-- Sidebar ends -->
+
+  <!-- Main content starts -->
+   <main class="container">
+      <header class="page-header">
+        <div class="page-title">
+          <p class="label">Booking · Confirmed</p>
+          <h1>Bienvenue, <span>Lucia.</span></h1>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn--outline">Print receipt</button>
+          <button type="button" class="btn btn--solid">Add to calendar</button>
+        </div>
+      </header>
+
+      <div class="booking-cards">
+        <article class="receipt-card">
+          <header class="receipt-header">
+            <div>
+              <p class="label">Receipt</p>
+              <h2 class="receipt-heading">Your stay</h2>
+            </div>
+            <p class="label receipt-ref"><span>№ MS-2026</span> <span>0421-AH</span></p>
+          </header>
+
+          <dl class="dates">
+            <div class="date">
+              <dt class="label receipt-check">Check in</dt>
+              <dd class="dl-date"><time datetime="2026-04-25">25 Apr</time></dd>
+              <dd>Saturday · 15:00</dd>
+            </div>
+            <div class="date">
+              <dt class="label receipt-check">Check out</dt>
+              <dd class="dl-date"><time datetime="2026-04-29">29 Apr</time></dd>
+              <dd>Wednesday · 11:00</dd>
+            </div>
+          </dl>
+
+          <dl class="receipt-items">
+            <div class="receipt-item">
+              <dt>Room · La Garrigue × 4 nights</dt>
+              <dd>€ 620.00</dd>
+            </div>
+            <div class="receipt-item">
+              <dt>Breakfast × 2 guests</dt>
+              <dd>€ 96.00</dd>
+            </div>
+            <div class="receipt-item">
+              <dt>Tourist tax</dt>
+              <dd>€ 14.40</dd>
+            </div>
+          </dl>
+
+          <footer class="receipt-footer">
+            <dl class="receipt-total">
+              <div>
+                <dt class="label">Total paid</dt>
+                <dd>€ 730.40</dd>
+              </div>
+            </dl>
+            <p class="label">Paid · Wise · GBP</p>
+            <!-- barcode = decorative, so a CSS background on .receipt-footer -->
+          </footer>
+        </article>
+
+        <article class="host-card">
+          <p class="label">Welcome card</p>
+          <h2>
+            <span class="host-lead">A note from your host,</span>
+            <span class="host-name">Margaux.</span>
+          </h2>
+          <p class="host-note">We're so glad you're coming. The shutters will be open, the lemonade cold, and the cat - Poivre - pretending not to notice you.</p>
+          <dl class="host-room">
+            <dt class="label">Room</dt>
+            <dd>La Garrigue</dd>
+          </dl>
+        </article>
+      </div>
+
+      <p class="fan-hint" aria-hidden="true">Hover to fan</p>
+
+      <div class="guest-info">
+        <section class="guest-card guest-card--arrival">
+          <div class="guest-card-top">
+            <img class="guest-card-icon" src="assets/images/icon-key.svg" alt=""> 
+            <p class="label">Arrival</p>
+            <span class="guest-card-number" aria-hidden="true">01</span>
+          </div>
+          <div>
+            <h2 class="guest-title">Check-in from 15:00</h2>
+            <p class="subtitle"><time datetime="2026-04-25">Sat, 25 April</time></p>
+          </div>
+          <p>Ring the brass bell by the blue door. If we're at the market, the key is in the terracotta pot by the olive tree.</p>
+        </section>
+
+        <section class="guest-card guest-card--wifi">
+          <div class="guest-card-top">
+            <img class="guest-card-icon" src="assets/images/icon-wifi.svg" alt="">
+            <p class="label">Wifi</p>
+            <span class="guest-card-number" aria-hidden="true">02</span>
+          </div>
+          <div>
+            <h2 class="guest-title">Le Soleil · Guest</h2>
+            <p class="subtitle">Password below</p>
+          </div>
+          <dl class="credentials">
+            <div class="credential">
+              <dt class="label">Network</dt>
+              <dd>Le Soleil · Guest</dd>
+            </div>
+            <div class="credential">
+              <dt class="label">Password</dt>
+              <dd class="wifi-dd">
+                <span id="wifi-password">soleil-2026</span>
+                <button type="button" class="copy-btn" aria-label="Copy wifi password">Copy</button>
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="guest-card guest-card--breakfast">
+          <div class="guest-card-top">
+            <img class="guest-card-icon" src="assets/images/icon-breakfast.svg" alt="">
+            <p class="label">Breakfast</p>
+            <span class="guest-card-number" aria-hidden="true">03</span>
+          </div>
+          <div>
+            <h2 class="guest-title">Served 8 – 10:30</h2>
+            <p class="subtitle">On the terrace</p>
+          </div>
+          <p>Fresh figs, Marseille honey, pain au levain, and espresso. Gluten-free option? Leave a note the night before.</p>
+        </section>
+      </div>
+    </main>
 
   <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.

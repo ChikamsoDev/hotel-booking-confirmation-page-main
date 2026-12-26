@@ -7,9 +7,11 @@
 :root {
     /* COLORS */
   --bg-color: hsl(35, 60%, 96%);
+  --neutral-50: hsl(40, 60%, 98%);
   --neutral-900: hsl(33, 15%, 15%);
   --neutral-600: hsl(33, 17%, 41%);
   --neutral-400: hsl(36, 22%, 86%);
+  --neutral-200: hsl(30, 24%, 93%);
   --neutral-0: hsl(0, 0%, 100%);
   --sun-500: hsl(42, 83%, 58%);
   --sun-300: hsl(44, 84%, 75%);
@@ -37,6 +39,13 @@
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
+
+  /* Misc */
+  --divider-dashed: 1px dashed var(--neutral-400);
+  --divider-solid: 1px solid var(--neutral-400);
+
+  /* Box shadow */
+  --shadow-card: 0 4px 12px color-mix(in srgb, var(--neutral-900) 8%, transparent);
 }
 
 @font-face {
@@ -82,6 +91,7 @@
   font-display: swap;
 }
 
+
 body {
   font-size: var(--fs-body);
   font-family: var(--ff-sans);
@@ -91,13 +101,83 @@ body {
   line-height: 1.5;
 }
 
-.aside {
-  display: flex;
-  flex-direction: column;
+:focus-visible {
+  outline: 2px solid var(--terracotta-600);
+  outline-offset: 2px;
+}
+
+.container {
+  display: grid;
+  gap: 2rem;
   padding: var(--base-spacing);
 }
 
-.aside:has(#menu-toggle:checked) { min-height: 100dvh; } /* dvh = visible viewport height */
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.label {
+  font-family: var(--ff-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em; /* tune against the design */
+  color: var(--neutral-600);
+}
+
+h1, h2, .receipt-total dd, .dl-date {
+  font-family: var(--ff-serif);
+  font-weight: var(--fw-regular);
+}
+
+h1, .dl-date {
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+h1 span {
+  font-style: italic;
+  color: var(--terracotta-600);
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn {
+  flex: 1;
+  white-space: nowrap;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+.btn--outline {
+  background: var(--neutral-50);
+  border-color: var(--neutral-400);
+  color: inherit;
+}
+.btn--solid {
+  background: var(--neutral-900);
+  color: var(--neutral-0);
+}
+
+/* ===== SIDEBAR MENU ===== */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: var(--base-spacing);
+  position: sticky; 
+  top: 0;
+  background-color: var(--bg-color);
+  z-index: 10;
+}
+
+.sidebar:has(#menu-toggle:checked) { min-height: 100dvh; } /* dvh = visible viewport height */
 
 .hamburger {
   display: grid;
@@ -108,12 +188,12 @@ body {
   border-radius: 6px; cursor: pointer;
 }
 
-.aside-header {
+.sidebar-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding-bottom: var(--base-spacing);
-  border-bottom: 1px solid var(--neutral-400);
+  border-bottom: var(--divider-solid);
 }
 
 .close {
@@ -127,16 +207,11 @@ body {
   pointer-events: none;
 }
 
-#menu-toggle:focus-visible ~ .aside-header .hamburger {
-  outline: 2px solid var(--terracotta-600);
-  outline-offset: 2px;
-}
-
-#menu-toggle:checked ~ .aside-header .hamburger .open {
+#menu-toggle:checked ~ .sidebar-header .hamburger .open {
   display: none;
 }
 
-#menu-toggle:checked ~ .aside-header .hamburger .close {
+#menu-toggle:checked ~ .sidebar-header .hamburger .close {
   display: inline;
 }
 
@@ -171,8 +246,6 @@ body {
 
 .option:focus-visible {
   background-color: var(--neutral-0);
-  outline: 2px solid var(--terracotta-600);
-  outline-offset: 2px;
 }
 
 .notification {
@@ -197,7 +270,7 @@ body {
   background-image: url(assets/images/icon-weather.svg);
   background-repeat: no-repeat;
   background-position: right -1rem top -1rem; /* tweak the numbers to taste */
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--neutral-900) 8%, transparent);
+  box-shadow: var(--shadow-card);
 }
 
 .weather-heading {
@@ -213,19 +286,222 @@ body {
   line-height: 1.1;
 }
 
-.aside-footer {
+.sidebar-footer {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   padding-top: var(--base-spacing);
-  border-top: 1px dashed var(--neutral-400);
+  border-top: var(--divider-dashed);
   text-transform: uppercase;
   font-family: var(--ff-mono);
   font-size: 0.6875rem;
   color: var(--neutral-600);
 }
+/* ===== BOOKING CARDS ===== */
+
+.booking-cards {
+  display: grid; 
+  gap: var(--base-spacing);
+
+}
+
+/* ===== RECEIPT ===== */
+.receipt-card {
+  background-color: var(--neutral-50);
+  border-radius: 8px;
+  padding: 0.75rem;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-2deg);   /* tilt the other way */
+}
+
+.receipt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.receipt-heading {
+  font-size: 1.5rem;
+}
+
+.receipt-ref { text-align: right; }
+.receipt-ref span { display: block; }  /* № MS-2026 above 0421-AH */
+
+.dates {
+  border-top: var(--divider-dashed);
+  border-bottom: var(--divider-dashed);
+  display: grid; 
+  grid-template-columns: 1fr 1fr;
+  padding-block: var(--base-spacing);
+}
+
+.date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.receipt-item, .receipt-total div {
+  display: flex;
+  justify-content: space-between; 
+}
+
+.receipt-item dd,
+.receipt-total dd {
+  white-space: nowrap;
+}
+
+.receipt-footer {
+  border-top: 1px solid var(--neutral-900);
+  background-image: url(assets/images/icon-barcode.svg);
+  background-repeat: no-repeat;
+  background-position: right  bottom;
+  padding-bottom: var(--base-spacing);
+}
+
+.receipt-total dd {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.receipt-item {
+  gap: var(--base-spacing);
+  padding-block: 0.3rem;
+}
+
+.receipt-total div {
+  padding-block: 0.5rem;
+}
+
+.fan-hint {
+  display: none;
+}
+
+/* ===== HOST CARD ===== */
+.host-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 26rem;               /* mobile design card is ~430px tall */
+  padding: 1.5rem;
+  border-radius: 8px;
+  color: var(--neutral-0);
+  background:
+    url(assets/images/icon-sun.svg) no-repeat top 1.5rem right 1.5rem,
+    linear-gradient(to bottom left, var(--terracotta-400), var(--terracotta-700));
+  box-shadow: var(--shadow-card);
+}
+
+.host-card { 
+  order: -1;                  /* flow tool: host card first on mobile */
+  transform: rotate(2deg);    /* paint tool: tilt clockwise */
+  z-index: 1;                 /* paint order: host card on top of the receipt */
+}
+
+.host-card .label {
+  color: color-mix(in srgb, var(--neutral-0) 70%, transparent);
+}
+
+.host-card h2 { margin-top: auto; }
+.host-card h2 span { display: block; font-style: italic; }
+.host-lead { color: var(--sun-300); font-size: 1.125rem; }
+.host-name { font-size: 3rem; line-height: 1.1; }
+
+.host-note { margin-top: 0.75rem; max-width: 40ch; }
+
+.host-room { margin-top: auto; }
+.host-room dd { font-family: var(--ff-serif); font-size: 1.25rem; }
 
 .attribution { font-size: 0.6875rem; text-align: center; }
 .attribution a { color: hsl(228, 45%, 44%); }
 
+/* ===== GUEST INFO ===== */
+.guest-info {
+  display: grid;
+  gap: var(--base-spacing);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+/* ===== GUEST CARDS ===== */
+.guest-card { 
+  --accent: var(--terracotta-600); 
+  border-radius: 8px;
+  padding: var(--base-spacing);
+  background-color: var(--neutral-50);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: var(--base-spacing);
+}
+.guest-card--wifi { --accent: var(--blue-500); }
+.guest-card--breakfast { --accent: var(--rose-500); }  /* after the base rule */
+
+.guest-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.guest-card-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: var(--accent);
+}
+
+.guest-card-top .label { 
+  color: var(--accent);
+  font-weight: var(--fw-medium);
+  /* 0.2 looks good */
+  letter-spacing: 0.2em;
+}
+.guest-card-number {
+  margin-left: auto;
+  font-family: var(--ff-serif);
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.guest-title {
+  font-size: 1.5rem;
+}
+
+.subtitle {
+  color: var(--neutral-600);
+  font-weight: var(--fw-regular);
+}
+
+.credentials { display: grid; gap: 0.5rem; }
+.credential {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--neutral-200);
+  border-radius: 6px;
+}
+
+.wifi-dd {
+  display: flex;
+  align-items: center; 
+  gap: var(--base-spacing);
+}
+
+.copy-btn {
+  font: inherit;
+  font-family: var(--ff-mono); 
+  font-size: 0.6875rem; 
+  text-transform: uppercase; 
+  letter-spacing: 0.05em; 
+  color: var(--neutral-600);
+  padding: 0.2rem 0.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--neutral-400);
+  cursor: pointer;
+}
+
+@media (max-width: 47.9375rem) {
+  body:has(#menu-toggle:checked) :is(main, .attribution) {
+    display: none;
+  }
+}
 /* NOTES FOR ME I HAVE IDENTIFIED GAPS IN TYPOGRAPHY, POSITIONING, BACKGROUNDS, SEMANTICS, UNITS */
