@@ -390,13 +390,11 @@ h1 span {
     url(assets/images/icon-sun.svg) no-repeat top 1.5rem right 1.5rem,
     linear-gradient(to bottom left, var(--terracotta-400), var(--terracotta-700));
   box-shadow: var(--shadow-card);
-}
-
-.host-card { 
   order: -1;                  /* flow tool: host card first on mobile */
   transform: rotate(2deg);    /* paint tool: tilt clockwise */
   z-index: 1;                 /* paint order: host card on top of the receipt */
 }
+
 
 .host-card .label {
   color: color-mix(in srgb, var(--neutral-0) 70%, transparent);
