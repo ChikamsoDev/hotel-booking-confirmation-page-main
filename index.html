@@ -8,6 +8,7 @@
 
   <title>Booking confirmed · Maison Soleil</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <!-- Sidebar starts -->
@@ -73,9 +74,10 @@
           <h1>Bienvenue, <span>Lucia.</span></h1>
         </div>
         <div class="actions">
-          <button type="button" class="btn btn--outline">Print receipt</button>
-          <button type="button" class="btn btn--solid">Add to calendar</button>
+          <button type="button" class="btn btn--outline" id="print-btn">Print receipt</button>
+          <button type="button" class="btn btn--solid" id="calendar-btn">Add to calendar</button>
         </div>
+        <span class="sr-only" id="live-status" role="status"></span>
       </header>
 
       <div class="booking-cards">
