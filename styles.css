@@ -9,6 +9,7 @@
   --bg-color: hsl(35, 60%, 96%);
   --neutral-50: hsl(40, 60%, 98%);
   --neutral-900: hsl(33, 15%, 15%);
+  --neutral-800: hsl(33, 22%, 20%);
   --neutral-600: hsl(33, 17%, 41%);
   --neutral-400: hsl(36, 22%, 86%);
   --neutral-200: hsl(30, 24%, 93%);
@@ -165,6 +166,15 @@ h1 span {
   color: var(--neutral-0);
 }
 
+/* ===== BTN HOVER STATES ===== */
+.btn, .copy-btn, .hamburger {
+  transition: background-color 0.2s ease;
+}
+.btn--outline:hover { background-color: var(--neutral-200); }
+.btn--solid:hover { background-color: var(--neutral-800); }  /* Neutral 800 from the style guide */
+.copy-btn:hover { background-color: var(--neutral-400); }
+.hamburger:hover { background-color: var(--neutral-200); }
+
 /* ===== SIDEBAR MENU ===== */
 
 .sidebar {
@@ -178,6 +188,11 @@ h1 span {
 }
 
 .sidebar:has(#menu-toggle:checked) { min-height: 100dvh; } /* dvh = visible viewport height */
+
+#menu-toggle:focus-visible ~ .sidebar-header .hamburger {
+  outline: 2px solid var(--terracotta-600);
+  outline-offset: 2px;
+}
 
 .hamburger {
   display: grid;
@@ -302,7 +317,30 @@ h1 span {
 .booking-cards {
   display: grid; 
   gap: var(--base-spacing);
+  position: relative;
+  isolation: isolate;
+  background-image: url(assets/images/illustration-sun.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 6.25rem;
+  transition:
+    background-position 0.2s ease-in,
+    background-size 0.2s ease-in;
+}
 
+.booking-cards::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(assets/images/illustration-sun.svg) no-repeat center / 6.25rem;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.booking-cards:hover::before {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* ===== RECEIPT ===== */
@@ -501,7 +539,6 @@ h1 span {
   width: 1px;
   height: 1px;
   overflow: hidden;
-  /* don't know their job */
   clip-path: inset(50%);
   white-space: nowrap;
 }
@@ -540,7 +577,7 @@ h1 span {
   .page-header {
     flex-direction: row;
     justify-content: space-between;
-    align-items: center
+    align-items: center;
   }
 
   .btn {
@@ -573,11 +610,20 @@ h1 span {
 }
 
 @media (min-width: 64rem) and (hover: hover) {
+  .booking-cards:hover {
+    background-position: center;
+    background-size: 6.25rem;
+    /* Arrive duration: used when entering :hover */
+    transition:
+      background-position 0.6s ease-out,
+      background-size 0.6s ease-out;
+  }
+
   .booking-cards:hover .receipt-card {
-    transform: translateX(-2rem) rotate(-6deg);
+    transform: translateX(-4rem) rotate(6deg);
   }
   .booking-cards:hover .host-card {
-    transform: translateX(2rem) rotate(6deg);
+    transform: translateX(4rem) rotate(-6deg);
   }
 
   .fan-hint {
@@ -607,5 +653,3 @@ h1 span {
     print-color-adjust: exact;
   }
 }
-
-/* NOTES FOR ME I HAVE IDENTIFIED GAPS IN TYPOGRAPHY, POSITIONING, BACKGROUNDS, SEMANTICS, UNITS */

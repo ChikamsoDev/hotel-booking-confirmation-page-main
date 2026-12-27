@@ -1,3 +1,4 @@
+# README-template.md file i was given help
 # Frontend Mentor - Hotel booking confirmation page solution
 
 This is a solution to the [Hotel booking confirmation page challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/hotel-booking-confirmation-page). Frontend Mentor challenges help you improve your coding skills by building realistic projects. 
