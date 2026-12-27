@@ -449,7 +449,6 @@ h1 span {
 .guest-card-top .label { 
   color: var(--accent);
   font-weight: var(--fw-medium);
-  /* 0.2 looks good */
   letter-spacing: 0.2em;
 }
 .guest-card-number {
@@ -500,6 +499,86 @@ h1 span {
 @media (max-width: 47.9375rem) {
   body:has(#menu-toggle:checked) :is(main, .attribution) {
     display: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  body {
+    /* minmax(16.25rem, 1fr) didn't work for sidebar */
+    grid-template-columns: 16.25rem 1fr;
+    grid-template-rows: 1fr auto;
+    min-height: 100dvh;
+  }
+
+  .sidebar {
+    height: 100dvh;
+    border-right: 1px solid var(--neutral-400);
+  }
+
+  #menu-toggle, .hamburger {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+  }
+
+  .container {
+    min-width: 0;
+    padding: 2rem 2.5rem;
+  }
+
+  .page-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center
+  }
+
+  .btn {
+    flex: none;
+  }
+
+  .booking-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .booking-cards:hover {
+    /* don't know what transition does just decided to try this && code interesting but animation doesn't look that cool to fast   */
+    transition: transform 0.4s ease;
+
+    &&
+    .receipt-card {
+      transform: rotate(-4deg);
+    }
+
+    .host-card {
+      transform: rotate(4deg);
+    }
+  }
+
+  .receipt-card {
+    transform: rotate(-3deg);
+  }
+
+  .host-card {
+    order: 1;
+    margin-left: -1.5rem;
+    transform: rotate(3deg);
+  }
+
+  .fan-hint {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  background:
+    url(assets/images/icon-sparkle.svg) no-repeat left center,
+    url(assets/images/icon-sparkle.svg) no-repeat right center;
+}
+
+  .attribution {
+    grid-column: 1 / -1;
+    padding: 1rem 2rem;
   }
 }
 /* NOTES FOR ME I HAVE IDENTIFIED GAPS IN TYPOGRAPHY, POSITIONING, BACKGROUNDS, SEMANTICS, UNITS */
